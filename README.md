@@ -36,6 +36,114 @@ Sesuai dengan **Rubrik Penilaian Proyek**, aplikasi ini mengimplementasikan selu
 
 ---
 
+## 📊 Diagram Alur & UML (Mermaid Flowchart)
+
+Berikut adalah diagram alur (flowchart) proses utama sistem dan struktur data UML yang digunakan dalam aplikasi SASS:
+
+### 1. Diagram Alur Utama (System Flowchart)
+```mermaid
+graph TD
+    Start([Mulai Program]) --> Init[Inisialisasi Terminal & UI]
+    Init --> Splash[Tampilkan Splash Screen & Animasi]
+    Splash --> LoadData[Load Database: students.dat, queue.dat, stack.dat]
+    LoadData --> Menu{Pilih Menu Utama}
+    
+    Menu -- 1 --> QueueFlow[Antrian Layanan Akademik - FIFO]
+    Menu -- 2 --> StackFlow[Riwayat KRS - LIFO]
+    Menu -- 3 --> SearchFlow[Pencarian Mahasiswa - Merge Sort & Binary Search]
+    Menu -- 4 --> ParallelFlow[Rekap IPK - Windows Multithreading]
+    Menu -- 5 --> BigOFlow[Analisis Big O]
+    Menu -- 6 --> CRUDFlow[Kelola Data Mahasiswa - CRUD & Validasi]
+    Menu -- 0 --> SaveData[Auto-Save Data ke File .dat]
+    
+    QueueFlow --> Menu
+    StackFlow --> Menu
+    SearchFlow --> Menu
+    ParallelFlow --> Menu
+    BigOFlow --> Menu
+    CRUDFlow --> Menu
+    
+    SaveData --> ExitAnim[Tampilkan Animasi Keluar]
+    ExitAnim --> End([Selesai])
+```
+
+### 2. Diagram Kelas Struktur Data (UML Class Diagram)
+```mermaid
+classDiagram
+    class Student {
+        +char nim[15]
+        +char nama[50]
+        +char jurusan[40]
+        +int angkatan
+        +float ipk
+    }
+    class StudentDB {
+        +Student data[100]
+        +int count
+    }
+    class QueueNode {
+        +char nim[15]
+        +char nama[50]
+        +char jenis_layanan[50]
+        +int nomor_antrian
+        +QueueNode* next
+    }
+    class Queue {
+        +QueueNode* front
+        +QueueNode* rear
+        +int size
+        +int next_number
+    }
+    class StackNode {
+        +char nim[15]
+        +char nama[50]
+        +char mata_kuliah[50]
+        +int sks
+        +char aksi[10]
+        +char waktu[30]
+        +StackNode* next
+    }
+    class Stack {
+        +StackNode* top
+        +int size
+    }
+    
+    StudentDB "1" *-- "many" Student : menampung
+    Queue "1" *-- "many" QueueNode : menampung
+    Stack "1" *-- "many" StackNode : menampung
+```
+
+### 3. Alur Pencarian Mahasiswa (Divide & Conquer Flowchart)
+```mermaid
+graph TD
+    StartSearch([Mulai Pencarian NIM]) --> CheckEmpty{Apakah DB Kosong?}
+    CheckEmpty -- Ya --> Warn[Tampilkan Warning & Kembali]
+    CheckEmpty -- Tidak --> CopyDB[Copy Data Mahasiswa ke Array Sementara]
+    CopyDB --> MS[Urutkan dengan Merge Sort - O n log n]
+    MS --> InputNIM[Input NIM yang Dicari]
+    InputNIM --> BS[Pencarian dengan Binary Search - O log n]
+    BS --> Found{Apakah NIM Ditemukan?}
+    Found -- Ya --> Display[Tampilkan Detail Mahasiswa]
+    Found -- Tidak --> Error[Tampilkan Pesan NIM Tidak Ditemukan]
+    Display --> End([Selesai])
+    Error --> End
+    Warn --> End
+```
+
+### 4. Alur Perhitungan IPK Paralel (Multithreading Flowchart)
+```mermaid
+graph TD
+    StartP([Mulai Perhitungan Paralel]) --> FindAngkatan[Cari Daftar Angkatan Unik]
+    FindAngkatan --> SpawnThreads[Spawn 1 Windows Thread per Angkatan]
+    SpawnThreads --> ThreadWork[Setiap Thread Menghitung IPK secara Independen]
+    ThreadWork --> WaitThreads[Tunggu Semua Thread Selesai - WaitForMultipleObjects]
+    WaitThreads --> CalTime[Hitung Waktu Tempuh & Bandingkan dengan Serial]
+    CalTime --> DisplayP[Tampilkan Hasil Rekap IPK & Speedup]
+    DisplayP --> EndP([Selesai])
+```
+
+---
+
 ## Cara Menjalankan (Build & Run)
 
 Aplikasi dibangun murni dengan standar `C99/C11`. Dibutuhkan kompilator GCC (MinGW pada Windows).
