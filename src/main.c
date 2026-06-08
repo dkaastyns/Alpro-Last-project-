@@ -613,10 +613,10 @@ void searchMenu(StudentDB* db) {
             printf("\n");
             printInfo("Data SEBELUM pengurutan (Merge Sort):");
             printf("\n");
-            printf("  " DIM "  NIM pertama  : %s\n" RESET, sorted[0].nim);
-            printf("  " DIM "  NIM terakhir : %s\n" RESET,
-                   sorted[count - 1].nim);
-            printf("  " DIM "  Total data   : %d\n" RESET, count);
+            printf("  " DIM "  NIM Elemen Pertama (Indeks 0)   : %s\n" RESET, sorted[0].nim);
+            printf("  " DIM "  NIM Elemen Terakhir (Indeks %d)  : %s\n" RESET,
+                   count - 1, sorted[count - 1].nim);
+            printf("  " DIM "  Total data                      : %d\n" RESET, count);
 
             printf("\n");
             printLoading("Menjalankan Merge Sort");
